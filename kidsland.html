@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KIDS LAND - Tienda de ropa infantil en Cusco, Perú. Ropa de calidad para bebés y niños de 0 a 12 años. Pantalones, conjuntos, vestidos, polos y más.">
+  <meta name="keywords" content="ropa para niños Cusco, ropa infantil Perú, tienda bebés Cusco, ropa niñas Cusco, conjuntos infantiles Perú">
+  <title>KIDS LAND — Ropa Infantil en Cusco, Perú</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sky: #7DD3F5;
+      --sky-light: #E8F7FF;
+      --rose: #FF85A1;
+      --rose-light: #FFE8EE;
+      --mint: #72D5B0;
+      --mint-light: #E4F9F3;
+      --sunny: #FFD966;
+      --sunny-light: #FFF8DC;
+      --lavender: #C9B5F5;
+      --lavender-light: #F3EEFF;
+      --white: #FFFFFF;
+      --text-dark: #2D2D5A;
+      --text-mid: #5A5A8A;
+      --text-light: #9090B5;
+      --bg: #FAFBFF;
+      --shadow-soft: 0 8px 32px rgba(45,45,90,0.10);
+      --shadow-card: 0 4px 20px rgba(45,45,90,0.08);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ─── DECORATIVE SHAPES ─── */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    /* ─── HEADER ─── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid #F0EEFF;
+      padding: 0 5%;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--sky), var(--lavender));
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 4px 14px rgba(125,211,245,0.4);
+    }
+
+    .logo-text {
+      font-family: 'Baloo 2', cursive;
+      font-weight: 800;
+      font-size: 1.5rem;
+      background: linear-gradient(135deg, #5A9CF5, #C060D5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 0.5px;
+    }
+
+    nav { display: flex; align-items: center; gap: 6px; }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-mid);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      transition: all 0.2s;
+    }
+
+    nav a:hover {
+      background: var(--lavender-light);
+      color: var(--text-dark);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .wa-pill {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: #25D366;
+      color: white;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 8px 16px;
+      border-radius: 50px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 14px rgba(37,211,102,0.35);
+    }
+
+    .wa-pill:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(37,211,102,0.45); }
+
+    .cart-btn {
+      width: 42px; height: 42px;
+      background: var(--lavender-light);
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      transition: background 0.2s;
+    }
+    .cart-btn:hover { background: var(--lavender); }
+
+    /* Mobile nav toggle */
+    .burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 6px;
+    }
+    .burger span {
+      display: block; width: 24px; height: 2.5px;
+      background: var(--text-dark); border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* ─── HERO ─── */
+    #inicio {
+      position: relative;
+      overflow: hidden;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, #E8F5FF 0%, #F3EEFF 50%, #FFE8EE 100%);
+      padding: 80px 5% 60px;
+    }
+
+    #inicio .blob-1 {
+      width: 500px; height: 500px;
+      background: var(--sky);
+      top: -120px; left: -100px;
+    }
+    #inicio .blob-2 {
+      width: 400px; height: 400px;
+      background: var(--rose);
+      bottom: -100px; right: -80px;
+    }
+    #inicio .blob-3 {
+      width: 300px; height: 300px;
+      background: var(--sunny);
+      top: 40%; right: 20%;
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: white;
+      padding: 8px 18px;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-mid);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 22px;
+      animation: fadeUp 0.7s ease forwards;
+    }
+
+    .hero-badge span { color: var(--rose); }
+
+    h1 {
+      font-family: 'Baloo 2', cursive;
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--text-dark);
+      margin-bottom: 16px;
+      animation: fadeUp 0.8s ease 0.1s both;
+    }
+
+    h1 .accent { color: var(--rose); }
+    h1 .accent2 { color: var(--sky); }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--text-mid);
+      line-height: 1.7;
+      margin-bottom: 36px;
+      animation: fadeUp 0.8s ease 0.2s both;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      animation: fadeUp 0.8s ease 0.3s both;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #7B61FF, #C060D5);
+      color: white;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 14px 28px;
+      border-radius: 50px;
+      box-shadow: 0 6px 24px rgba(123,97,255,0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(123,97,255,0.45); }
+
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #25D366;
+      color: white;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 14px 28px;
+      border-radius: 50px;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-wa:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(37,211,102,0.45); }
+
+    /* Hero illustration */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: floatUp 1s ease 0.2s both;
+    }
+
+    .hero-illustration {
+      width: 100%;
+      max-width: 480px;
+      aspect-ratio: 1;
+      background: white;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 20px 60px rgba(123,97,255,0.15), 0 0 0 8px rgba(255,255,255,0.6);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-svg-art {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Floating decoration items */
+    .float-dec {
+      position: absolute;
+      border-radius: 16px;
+      background: white;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+    .float-dec.top-left { top: 10%; left: -8%; animation: floatAnim 3s ease-in-out infinite; }
+    .float-dec.bottom-right { bottom: 10%; right: -8%; animation: floatAnim 3.5s ease-in-out infinite 0.5s; }
+    .float-dec.top-right { top: 5%; right: 5%; animation: floatAnim 4s ease-in-out infinite 1s; }
+
+    /* ─── SECTION STYLES ─── */
+    section { padding: 80px 5%; }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--lavender-light);
+      color: #7B61FF;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 14px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-family: 'Baloo 2', cursive;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    .section-sub {
+      color: var(--text-mid);
+      font-size: 1.05rem;
+      line-height: 1.7;
+      max-width: 560px;
+    }
+
+    .section-head { text-align: center; margin-bottom: 52px; }
+    .section-head .section-sub { margin: 0 auto; }
+
+    /* ─── CATEGORIES ─── */
+    #catalogo { background: white; }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .cat-card {
+      background: white;
+      border-radius: var(--radius-xl);
+      padding: 28px 16px;
+      text-align: center;
+      cursor: pointer;
+      border: 2px solid transparent;
+      box-shadow: var(--shadow-card);
+      transition: all 0.25s;
+      text-decoration: none;
+      display: block;
+    }
+    .cat-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 40px rgba(123,97,255,0.15);
+      border-color: var(--lavender);
+    }
+
+    .cat-icon {
+      width: 72px; height: 72px;
+      border-radius: 22px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+      margin: 0 auto 14px;
+    }
+    .cat-icon.sky { background: var(--sky-light); }
+    .cat-icon.rose { background: var(--rose-light); }
+    .cat-icon.mint { background: var(--mint-light); }
+    .cat-icon.sunny { background: var(--sunny-light); }
+    .cat-icon.lavender { background: var(--lavender-light); }
+    .cat-icon.peach { background: #FFEEDF; }
+
+    .cat-name {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .cat-link {
+      font-size: 0.8rem;
+      color: #7B61FF;
+      font-weight: 700;
+    }
+
+    /* ─── PRODUCTS ─── */
+    #productos { background: var(--bg); }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(45,45,90,0.13);
+    }
+
+    .product-img {
+      aspect-ratio: 4/5;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .product-img-placeholder {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 14px; left: 14px;
+      background: var(--rose);
+      color: white;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 50px;
+    }
+
+    .product-body { padding: 18px; }
+
+    .product-name {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+
+    .product-size {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .product-price {
+      font-family: 'Baloo 2', cursive;
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: var(--text-dark);
+    }
+
+    .product-price span { color: var(--rose); }
+
+    .btn-consult {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #25D366;
+      color: white;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 9px 14px;
+      border-radius: 50px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 12px rgba(37,211,102,0.3);
+    }
+    .btn-consult:hover { transform: scale(1.05); }
+
+    /* ─── BENEFITS ─── */
+    #nosotros { background: linear-gradient(135deg, #F3EEFF 0%, #E8F5FF 100%); }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .benefit-card {
+      background: white;
+      border-radius: var(--radius-xl);
+      padding: 30px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .benefit-icon {
+      width: 68px; height: 68px;
+      border-radius: 20px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+      margin: 0 auto 16px;
+    }
+    .benefit-icon.sky { background: var(--sky-light); }
+    .benefit-icon.rose { background: var(--rose-light); }
+    .benefit-icon.mint { background: var(--mint-light); }
+    .benefit-icon.sunny { background: var(--sunny-light); }
+
+    .benefit-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+
+    .benefit-text {
+      font-size: 0.87rem;
+      color: var(--text-mid);
+      line-height: 1.6;
+    }
+
+    /* ─── HOW TO BUY ─── */
+    #como-comprar { background: white; }
+
+    .steps-wrapper {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 30px;
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .step-card {
+      text-align: center;
+      padding: 20px;
+      position: relative;
+    }
+
+    .step-num {
+      width: 56px; height: 56px;
+      border-radius: 18px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Baloo 2', cursive;
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: white;
+      margin: 0 auto 16px;
+    }
+    .step-num.s1 { background: linear-gradient(135deg, var(--sky), #5AAFF5); }
+    .step-num.s2 { background: linear-gradient(135deg, #25D366, #1aA650); }
+    .step-num.s3 { background: linear-gradient(135deg, var(--lavender), #7B61FF); }
+    .step-num.s4 { background: linear-gradient(135deg, var(--rose), #FF5580); }
+
+    .step-icon { font-size: 2rem; margin-bottom: 12px; display: block; }
+
+    .step-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+
+    .step-text {
+      font-size: 0.87rem;
+      color: var(--text-mid);
+      line-height: 1.6;
+    }
+
+    /* ─── PAYMENT ─── */
+    #pagos {
+      background: var(--bg);
+      text-align: center;
+    }
+
+    .payment-cards {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      max-width: 600px;
+      margin: 0 auto 28px;
+    }
+
+    .pay-card {
+      background: white;
+      border-radius: var(--radius-xl);
+      padding: 28px 40px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      transition: transform 0.2s;
+    }
+    .pay-card:hover { transform: translateY(-4px); }
+
+    .pay-icon { font-size: 2.8rem; }
+
+    .pay-name {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text-dark);
+    }
+
+    .pay-desc { font-size: 0.82rem; color: var(--text-mid); }
+
+    .pay-secure {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--mint-light);
+      color: #2BAF80;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 10px 24px;
+      border-radius: 50px;
+    }
+
+    /* ─── ABOUT ─── */
+    #acerca {
+      background: white;
+    }
+
+    .about-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-visual {
+      background: linear-gradient(135deg, var(--sky-light), var(--lavender-light));
+      border-radius: var(--radius-xl);
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8rem;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-mission {
+      background: var(--lavender-light);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      margin-top: 24px;
+    }
+
+    .about-mission-title {
+      font-weight: 800;
+      color: #7B61FF;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .about-mission p {
+      font-size: 0.92rem;
+      color: var(--text-mid);
+      line-height: 1.7;
+    }
+
+    .location-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--sky-light);
+      color: var(--sky);
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 8px 18px;
+      border-radius: 50px;
+      margin-top: 20px;
+    }
+
+    /* ─── CONTACT / FOOTER ─── */
+    footer {
+      background: var(--text-dark);
+      color: white;
+      padding: 60px 5% 30px;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 50px;
+      margin-bottom: 50px;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      text-decoration: none;
+    }
+
+    .footer-logo-icon {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, var(--sky), var(--lavender));
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+    }
+
+    .footer-logo-text {
+      font-family: 'Baloo 2', cursive;
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: white;
+    }
+
+    .footer-desc {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .footer-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #25D366;
+      color: white;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 10px 20px;
+      border-radius: 50px;
+      transition: transform 0.2s;
+    }
+    .footer-wa:hover { transform: scale(1.05); }
+
+    .footer-col-title {
+      font-weight: 800;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 16px;
+    }
+
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+    .footer-links a {
+      text-decoration: none;
+      color: rgba(255,255,255,0.75);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: white; }
+
+    .social-row { display: flex; gap: 12px; margin-top: 6px; }
+
+    .social-btn {
+      width: 42px; height: 42px;
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      text-decoration: none;
+      transition: transform 0.2s;
+    }
+    .social-btn:hover { transform: scale(1.1); }
+    .social-btn.fb { background: #1877F2; }
+    .social-btn.ig { background: linear-gradient(135deg, #F58529, #DD2A7B, #8134AF); }
+    .social-btn.tt { background: #010101; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .footer-tagline {
+      font-family: 'Baloo 2', cursive;
+      font-weight: 700;
+      font-size: 1rem;
+      color: rgba(255,255,255,0.8);
+    }
+
+    .footer-copy {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* ─── FLOATING WHATSAPP ─── */
+    .float-wa {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      width: 60px; height: 60px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.5);
+      text-decoration: none;
+      font-size: 1.8rem;
+      z-index: 200;
+      animation: pulse-wa 2s ease-in-out infinite;
+      transition: transform 0.2s;
+    }
+    .float-wa:hover { transform: scale(1.12); }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatAnim {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes pulse-wa {
+      0%, 100% { box-shadow: 0 6px 24px rgba(37,211,102,0.5); }
+      50% { box-shadow: 0 6px 40px rgba(37,211,102,0.75), 0 0 0 8px rgba(37,211,102,0.15); }
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      nav { display: none; }
+      nav.open {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 70px; left: 0; right: 0;
+        background: white;
+        padding: 20px 5%;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        z-index: 99;
+      }
+      nav.open a { padding: 12px 16px; font-size: 1rem; }
+      .burger { display: flex; }
+      .hero-inner { grid-template-columns: 1fr; text-align: center; }
+      .hero-btns { justify-content: center; }
+      .hero-visual { display: none; }
+      .about-inner { grid-template-columns: 1fr; }
+      .about-visual { max-width: 320px; margin: 0 auto; }
+      .footer-top { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { justify-content: center; text-align: center; }
+    }
+
+    @media (max-width: 600px) {
+      section { padding: 60px 5%; }
+      .wa-pill { display: none; }
+      .header-actions .wa-pill { display: none; }
+      .hero-btns { flex-direction: column; align-items: center; }
+      .btn-primary, .btn-wa { width: 100%; max-width: 280px; justify-content: center; }
+      .categories-grid { grid-template-columns: repeat(2, 1fr); }
+      .products-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    }
+
+    /* Product image colors */
+    .pc1 { background: linear-gradient(135deg, #D4EEFF, #B0D8FF); }
+    .pc2 { background: linear-gradient(135deg, #FFD6E0, #FFADC0); }
+    .pc3 { background: linear-gradient(135deg, #D4FFE8, #A0EDCA); }
+    .pc4 { background: linear-gradient(135deg, #FFF4C0, #FFE580); }
+    .pc5 { background: linear-gradient(135deg, #E8D4FF, #CFADFF); }
+    .pc6 { background: linear-gradient(135deg, #FFE0C8, #FFCAAA); }
+    .pc7 { background: linear-gradient(135deg, #C8F0FF, #AADEFF); }
+    .pc8 { background: linear-gradient(135deg, #FFD4D4, #FFB0B0); }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="#inicio" class="logo">
+      <div class="logo-icon">🌟</div>
+      <span class="logo-text">KIDS LAND</span>
+    </a>
+
+    <nav id="main-nav">
+      <a href="#inicio">Inicio</a>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#acerca">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="https://wa.me/51953321183?text=Hola!%20Me%20interesa%20conocer%20m%C3%A1s%20sobre%20sus%20productos%20en%20KIDS%20LAND" class="wa-pill" target="_blank" rel="noopener">
+        📱 953 321 183
+      </a>
+      <button class="cart-btn" title="Carrito">🛒</button>
+      <button class="burger" id="burger-btn" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="inicio">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">
+        ⭐ <span>Ropa infantil de calidad</span> — Cusco, Perú
+      </div>
+      <h1>
+        Moda y comodidad<br>
+        para los más <span class="accent">pequeños</span> 💛
+      </h1>
+      <p class="hero-sub">
+        Ropa infantil de calidad para bebés y niños de 0 a 12 años.<br>
+        Conjuntos, vestidos, polos y mucho más con los mejores precios de Cusco.
+      </p>
+      <div class="hero-btns">
+        <a href="#catalogo" class="btn-primary">🛍️ Ver Catálogo</a>
+        <a href="https://wa.me/51953321183?text=Hola!%20Quiero%20ver%20los%20productos%20de%20KIDS%20LAND" target="_blank" rel="noopener" class="btn-wa">📲 Escríbenos al WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-illustration">
+        <svg class="hero-svg-art" viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg">
+          <!-- Background -->
+          <rect width="480" height="480" fill="#FFF9FF"/>
+          <!-- Big circle backdrop -->
+          <circle cx="240" cy="240" r="180" fill="#F3EEFF" opacity="0.7"/>
+          <!-- Stars scattered -->
+          <text x="60" y="100" font-size="28" opacity="0.5">⭐</text>
+          <text x="380" y="80" font-size="20" opacity="0.4">✨</text>
+          <text x="400" y="380" font-size="24" opacity="0.4">🌟</text>
+          <text x="50" y="400" font-size="18" opacity="0.3">💫</text>
+          <!-- Kids clothing icons -->
+          <!-- Shirt 1 -->
+          <rect x="120" y="140" width="80" height="70" rx="12" fill="#7DD3F5" opacity="0.9"/>
+          <rect x="100" y="140" width="24" height="35" rx="8" fill="#7DD3F5" opacity="0.9"/>
+          <rect x="196" y="140" width="24" height="35" rx="8" fill="#7DD3F5" opacity="0.9"/>
+          <rect x="134" y="120" width="52" height="30" rx="14" fill="#A8DFFA"/>
+          <!-- Pants 1 -->
+          <rect x="140" y="220" width="40" height="60" rx="8" fill="#C9B5F5"/>
+          <rect x="180" y="220" width="40" height="60" rx="8" fill="#C9B5F5"/>
+          <rect x="140" y="215" width="80" height="20" rx="6" fill="#B09AEF"/>
+          <!-- Dress -->
+          <ellipse cx="310" cy="270" rx="55" ry="70" fill="#FF85A1" opacity="0.85"/>
+          <rect x="280" y="160" width="60" height="80" rx="16" fill="#FF85A1" opacity="0.9"/>
+          <ellipse cx="310" cy="158" rx="30" ry="16" fill="#FFAAC0"/>
+          <!-- Hearts on dress -->
+          <text x="296" y="230" font-size="16" opacity="0.7">💕</text>
+          <!-- Baby onesie -->
+          <rect x="80" y="280" width="70" height="75" rx="14" fill="#72D5B0"/>
+          <rect x="68" y="288" width="20" height="35" rx="7" fill="#72D5B0"/>
+          <rect x="142" y="288" width="20" height="35" rx="7" fill="#72D5B0"/>
+          <ellipse cx="115" cy="283" rx="22" ry="12" fill="#9AEECE"/>
+          <!-- Clouds -->
+          <ellipse cx="80" cy="130" rx="35" ry="22" fill="white" opacity="0.8"/>
+          <ellipse cx="100" cy="118" rx="28" ry="18" fill="white" opacity="0.8"/>
+          <ellipse cx="420" cy="200" rx="30" ry="19" fill="white" opacity="0.7"/>
+          <ellipse cx="440" cy="188" rx="24" ry="15" fill="white" opacity="0.7"/>
+          <!-- Colorful dots -->
+          <circle cx="50" cy="240" r="10" fill="#FFD966" opacity="0.7"/>
+          <circle cx="440" cy="300" r="12" fill="#FF85A1" opacity="0.6"/>
+          <circle cx="230" cy="430" r="8" fill="#7DD3F5" opacity="0.7"/>
+          <circle cx="370" cy="420" r="10" fill="#C9B5F5" opacity="0.6"/>
+          <!-- Small sneaker emoji -->
+          <text x="320" y="380" font-size="30" opacity="0.6">👟</text>
+          <text x="160" y="420" font-size="26" opacity="0.5">🧸</text>
+          <text x="60" y="220" font-size="22" opacity="0.5">🎀</text>
+          <text x="390" y="140" font-size="22" opacity="0.5">🌈</text>
+        </svg>
+      </div>
+
+      <div class="float-dec top-left">
+        <span>🧥</span> Abrigos nuevos
+      </div>
+      <div class="float-dec bottom-right">
+        <span>📦</span> Envío a Cusco
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section id="catalogo">
+  <div class="section-head">
+    <div class="section-label">🛍️ Nuestro catálogo</div>
+    <h2 class="section-title">¿Qué estás buscando hoy?</h2>
+    <p class="section-sub">Encuentra la ropa perfecta para tus pequeños en nuestra amplia selección de categorías</p>
+  </div>
+  <div class="categories-grid">
+    <a href="https://wa.me/51953321183?text=Hola!%20Busco%20pantalones%20para%20ni%C3%B1os%20en%20KIDS%20LAND" target="_blank" class="cat-card">
+      <div class="cat-icon sky">👖</div>
+      <div class="cat-name">Pantalones</div>
+      <div class="cat-link">Ver más →</div>
+    </a>
+    <a href="https://wa.me/51953321183?text=Hola!%20Busco%20conjuntos%20para%20ni%C3%B1os%20en%20KIDS%20LAND" target="_blank" class="cat-card">
+      <div class="cat-icon rose">👕</div>
+      <div class="cat-name">Conjuntos</div>
+      <div class="cat-link">Ver más →</div>
+    </a>
+    <a href="https://wa.me/51953321183?text=Hola!%20Busco%20vestidos%20para%20ni%C3%B1as%20en%20KIDS%20LAND" target="_blank" class="cat-card">
+      <div class="cat-icon mint">👗</div>
+      <div class="cat-name">Vestidos</div>
+      <div class="cat-link">Ver más →</div>
+    </a>
+    <a href="https://wa.me/51953321183?text=Hola!%20Busco%20polos%20para%20ni%C3%B1os%20en%20KIDS%20LAND" target="_blank" class="cat-card">
+      <div class="cat-icon sunny">👔</div>
+      <div class="cat-name">Polos</div>
+      <div class="cat-link">Ver más →</div>
+    </a>
+    <a href="https://wa.me/51953321183?text=Hola!%20Busco%20blusas%20para%20ni%C3%B1as%20en%20KIDS%20LAND" target="_blank" class="cat-card">
+      <div class="cat-icon lavender">🌸</div>
+      <div class="cat-name">Blusas</div>
+      <div class="cat-link">Ver más →</div>
+    </a>
+    <a href="https://wa.me/51953321183?text=Hola!%20Busco%20abrigos%20para%20ni%C3%B1os%20en%20KIDS%20LAND" target="_blank" class="cat-card">
+      <div class="cat-icon peach">🧥</div>
+      <div class="cat-name">Abrigos</div>
+      <div class="cat-link">Ver más →</div>
+    </a>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="productos">
+  <div class="section-head">
+    <div class="section-label">⭐ Productos destacados</div>
+    <h2 class="section-title">Los favoritos de nuestros clientes</h2>
+    <p class="section-sub">Ropa con estilo, calidad y los mejores precios para tus pequeños</p>
+  </div>
+
+  <div class="products-grid">
+
+    <div class="product-card">
+      <div class="product-img pc1">
+        <div class="product-img-placeholder">👖<br><small style="font-size:0.6rem;color:#5A9CF5;font-weight:800;">KIDS LAND</small></div>
+        <span class="product-badge">¡Nuevo!</span>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Pantalón Jogger Niño</div>
+        <div class="product-size">Tallas: 2 — 12 años</div>
+        <div class="product-footer">
+          <div class="product-price"><span>S/</span> 45.00</div>
+          <a href="https://wa.me/51953321183?text=Hola!%20Me%20interesa%20el%20Pantal%C3%B3n%20Jogger%20Ni%C3%B1o%20en%20KIDS%20LAND" target="_blank" class="btn-consult">📲 Consultar</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img pc2">
+        <div class="product-img-placeholder">👗<br><small style="font-size:0.6rem;color:#FF85A1;font-weight:800;">KIDS LAND</small></div>
+        <span class="product-badge">Popular</span>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Vestido Floral Niña</div>
+        <div class="product-size">Tallas: 1 — 8 años</div>
+        <div class="product-footer">
+          <div class="product-price"><span>S/</span> 55.00</div>
+          <a href="https://wa.me/51953321183?text=Hola!%20Me%20interesa%20el%20Vestido%20Floral%20Ni%C3%B1a%20en%20KIDS%20LAND" target="_blank" class="btn-consult">📲 Consultar</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img pc3">
+        <div class="product-img-placeholder">👕<br><small style="font-size:0.6rem;color:#72D5B0;font-weight:800;">KIDS LAND</small></div>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Conjunto Deportivo</div>
+        <div class="product-size">Tallas: 3 — 10 años</div>
+        <div class="product-footer">
+          <div class="product-price"><span>S/</span> 65.00</div>
+          <a href="https://wa.me/51953321183?text=Hola!%20Me%20interesa%20el%20Conjunto%20Deportivo%20en%20KIDS%20LAND" target="_blank" class="btn-consult">📲 Consultar</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img pc4">
+        <div class="product-img-placeholder">🧥<br><small style="font-size:0.6rem;color:#D4A000;font-weight:800;">KIDS LAND</small></div>
+        <span class="product-badge">¡Nuevo!</span>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Abrigo Cálido Invierno</div>
+        <div class="product-size">Tallas: 2 — 12 años</div>
+        <div class="product-footer">
+          <div class="product-price"><span>S/</span> 89.00</div>
+          <a href="https://wa.me/51953321183?text=Hola!%20Me%20interesa%20el%20Abrigo%20C%C3%A1lido%20en%20KIDS%20LAND" target="_blank" class="btn-consult">📲 Consultar</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img pc5">
+        <div class="product-img-placeholder">👶<br><small style="font-size:0.6rem;color:#9B7FD4;font-weight:800;">KIDS LAND</small></div>
+        <span class="product-badge">Bebé</span>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Set Bebé Todo en Uno</div>
+        <div class="product-size">Tallas: 0 — 18 meses</div>
+        <div class="product-footer">
+          <div class="product-price"><span>S/</span> 42.00</div>
+          <a href="https://wa.me/51953321183?text=Hola!%20Me%20interesa%20el%20Set%20Beb%C3%A9%20en%20KIDS%20LAND" target="_blank" class="btn-consult">📲 Consultar</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img pc6">
+        <div class="product-img-placeholder">🌸<br><small style="font-size:0.6rem;color:#E07040;font-weight:800;">KIDS LAND</small></div>
+        <span class="product-badge">Popular</span>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Blusa Elegante Niña</div>
+        <div class="product-size">Tallas: 4 — 12 años</div>
+        <div class="product-footer">
+          <div class="product-price"><span>S/</span> 38.00</div>
+          <a href="https://wa.me/51953321183?text=Hola!%20Me%20interesa%20la%20Blusa%20Elegante%20en%20KIDS%20LAND" target="_blank" class="btn-consult">📲 Consultar</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img pc7">
+        <div class="product-img-placeholder">👔<br><small style="font-size:0.6rem;color:#5AAFF5;font-weight:800;">KIDS LAND</small></div>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Polo Estampado Divertido</div>
+        <div class="product-size">Tallas: 2 — 10 años</div>
+        <div class="product-footer">
+          <div class="product-price"><span>S/</span> 30.00</div>
+          <a href="https://wa.me/51953321183?text=Hola!%20Me%20interesa%20el%20Polo%20Estampado%20en%20KIDS%20LAND" target="_blank" class="btn-consult">📲 Consultar</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img pc8">
+        <div class="product-img-placeholder">👗<br><small style="font-size:0.6rem;color:#D05060;font-weight:800;">KIDS LAND</small></div>
+        <span class="product-badge">¡Oferta!</span>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Conjunto Formal Niña</div>
+        <div class="product-size">Tallas: 2 — 8 años</div>
+        <div class="product-footer">
+          <div class="product-price"><span>S/</span> 72.00</div>
+          <a href="https://wa.me/51953321183?text=Hola!%20Me%20interesa%20el%20Conjunto%20Formal%20Ni%C3%B1a%20en%20KIDS%20LAND" target="_blank" class="btn-consult">📲 Consultar</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section id="nosotros">
+  <div class="section-head">
+    <div class="section-label">💛 ¿Por qué elegirnos?</div>
+    <h2 class="section-title">Tu confianza es nuestra prioridad</h2>
+    <p class="section-sub">Llevamos alegría y estilo a los más pequeños de tu familia</p>
+  </div>
+  <div class="benefits-grid">
+    <div class="benefit-card">
+      <div class="benefit-icon sky">✅</div>
+      <div class="benefit-title">Calidad Garantizada</div>
+      <p class="benefit-text">Seleccionamos cada prenda con cuidado para garantizar comodidad y durabilidad para tus hijos.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon rose">📏</div>
+      <div class="benefit-title">Tallas 0 a 12 años</div>
+      <p class="benefit-text">Desde bebés recién nacidos hasta niños de 12 años. ¡Tenemos la talla perfecta para ellos!</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon mint">💬</div>
+      <div class="benefit-title">Atención Personalizada</div>
+      <p class="benefit-text">Te asesoramos por WhatsApp para encontrar la ropa ideal. Respondemos rápido con mucho cariño.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon sunny">📱</div>
+      <div class="benefit-title">Pago Fácil con Yape</div>
+      <p class="benefit-text">Paga con Yape o transferencia bancaria de forma segura, rápida y sin complicaciones.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO BUY -->
+<section id="como-comprar">
+  <div class="section-head">
+    <div class="section-label">🛒 Proceso de compra</div>
+    <h2 class="section-title">¿Cómo comprar en KIDS LAND?</h2>
+    <p class="section-sub">Comprar es muy fácil y seguro. Solo sigue estos 4 pasos sencillos</p>
+  </div>
+
+  <div class="steps-wrapper">
+    <div class="step-card">
+      <div class="step-num s1">1</div>
+      <span class="step-icon">🔍</span>
+      <div class="step-title">Elige tu producto</div>
+      <p class="step-text">Explora nuestro catálogo y encuentra la ropa perfecta para tus pequeños</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num s2">2</div>
+      <span class="step-icon">📲</span>
+      <div class="step-title">Escríbenos al WhatsApp</div>
+      <p class="step-text">Contáctanos al <strong>953 321 183</strong> indicando el producto y talla que deseas</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num s3">3</div>
+      <span class="step-icon">💳</span>
+      <div class="step-title">Realiza tu pago</div>
+      <p class="step-text">Paga de forma segura con <strong>Yape</strong> o transferencia bancaria según tu preferencia</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num s4">4</div>
+      <span class="step-icon">📦</span>
+      <div class="step-title">¡Recibe tu pedido!</div>
+      <p class="step-text">Coordinamos la entrega en Cusco o el envío a donde necesites. ¡Así de fácil!</p>
+    </div>
+  </div>
+</section>
+
+<!-- PAYMENT -->
+<section id="pagos">
+  <div class="section-head">
+    <div class="section-label">🔒 Métodos de pago</div>
+    <h2 class="section-title">Pagos 100% seguros y rápidos</h2>
+    <p class="section-sub">Elige la forma de pago que más te convenga</p>
+  </div>
+
+  <div class="payment-cards">
+    <div class="pay-card">
+      <div class="pay-icon">💜</div>
+      <div class="pay-name">Yape</div>
+      <div class="pay-desc">Rápido y seguro</div>
+    </div>
+    <div class="pay-card">
+      <div class="pay-icon">🏦</div>
+      <div class="pay-name">Transferencia Bancaria</div>
+      <div class="pay-desc">BCP / Interbank / BN</div>
+    </div>
+  </div>
+
+  <div class="pay-secure">✅ Pagos 100% seguros y rápidos</div>
+</section>
+
+<!-- ABOUT -->
+<section id="acerca">
+  <div class="about-inner">
+    <div class="about-visual">
+      <svg viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg" style="width:85%;height:85%">
+        <circle cx="180" cy="180" r="160" fill="#F3EEFF" opacity="0.5"/>
+        <text x="80" y="200" font-size="80">👨‍👩‍👧‍👦</text>
+        <text x="260" y="100" font-size="36">⭐</text>
+        <text x="40" y="100" font-size="30">🌈</text>
+        <text x="280" y="300" font-size="30">💛</text>
+        <text x="60" y="310" font-size="28">🧸</text>
+        <circle cx="320" cy="180" r="18" fill="#FFD966" opacity="0.7"/>
+        <circle cx="40" cy="200" r="14" fill="#FF85A1" opacity="0.6"/>
+        <circle cx="200" cy="320" r="12" fill="#7DD3F5" opacity="0.7"/>
+      </svg>
+    </div>
+
+    <div class="about-content">
+      <div class="section-label">💛 Nuestra historia</div>
+      <h2 class="section-title">Somos KIDS LAND</h2>
+      <p style="color:var(--text-mid);font-size:1rem;line-height:1.8;margin-bottom:18px;">
+        Nacimos del sueño de vestir a los más pequeños con ropa bonita, cómoda y accesible en nuestra querida ciudad del Cusco. Somos una tienda familiar que entiende lo importante que es la ropa en el crecimiento de los niños: los acompaña en sus juegos, aventuras y momentos especiales.
+      </p>
+      <p style="color:var(--text-mid);font-size:1rem;line-height:1.8;margin-bottom:24px;">
+        Cada prenda que ofrecemos es elegida con mucho cuidado pensando en la comodidad, la calidad y el estilo de los niños y niñas de 0 a 12 años. Porque para nosotros, <strong>cada niño merece lo mejor</strong>.
+      </p>
+
+      <div class="about-mission">
+        <div class="about-mission-title">🎯 Nuestra misión</div>
+        <p>Vestir a los más pequeños con estilo, comodidad y calidad, apoyando a las familias cusqueñas con productos accesibles y atención personalizada llena de cariño.</p>
+      </div>
+
+      <div class="location-tag">
+        📍 Cusco, Perú
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER / CONTACT -->
+<footer id="contacto">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-col">
+        <a href="#inicio" class="footer-logo">
+          <div class="footer-logo-icon">🌟</div>
+          <span class="footer-logo-text">KIDS LAND</span>
+        </a>
+        <p class="footer-desc">
+          Tu tienda de confianza para ropa infantil en Cusco, Perú. Bebés y niños de 0 a 12 años con estilo y calidad.
+        </p>
+        <a href="https://wa.me/51953321183?text=Hola!%20Quiero%20consultar%20sobre%20los%20productos%20de%20KIDS%20LAND" target="_blank" rel="noopener" class="footer-wa">
+          📲 953 321 183
+        </a>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-col-title">Explorar</div>
+        <ul class="footer-links">
+          <li><a href="#inicio">🏠 Inicio</a></li>
+          <li><a href="#catalogo">🛍️ Catálogo</a></li>
+          <li><a href="#productos">⭐ Productos destacados</a></li>
+          <li><a href="#como-comprar">🛒 Cómo comprar</a></li>
+          <li><a href="#acerca">💛 Nosotros</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-col-title">Contáctanos</div>
+        <ul class="footer-links">
+          <li><a href="https://wa.me/51953321183" target="_blank">📱 WhatsApp: 953 321 183</a></li>
+          <li><a href="#">📍 Cusco, Perú</a></li>
+          <li><a href="#">🕐 Lun – Sáb: 9am – 7pm</a></li>
+        </ul>
+        <div class="footer-col-title" style="margin-top:22px;">Síguenos</div>
+        <div class="social-row">
+          <a href="#" class="social-btn fb" title="Facebook">📘</a>
+          <a href="#" class="social-btn ig" title="Instagram">📷</a>
+          <a href="#" class="social-btn tt" title="TikTok">🎵</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-tagline">KIDS LAND — Porque cada niño merece lo mejor 💛</div>
+      <div class="footer-copy">© 2025 KIDS LAND. Todos los derechos reservados. Cusco, Perú.</div>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP BUTTON -->
+<a href="https://wa.me/51953321183?text=Hola!%20Me%20interesa%20conocer%20m%C3%A1s%20sobre%20KIDS%20LAND" target="_blank" rel="noopener" class="float-wa" title="Chatea con nosotros">📲</a>
+
+<script>
+  // Mobile burger toggle
+  const burger = document.getElementById('burger-btn');
+  const nav = document.getElementById('main-nav');
+  burger.addEventListener('click', () => {
+    nav.classList.toggle('open');
+  });
+
+  // Close nav on link click
+  nav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => nav.classList.remove('open'));
+  });
+
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.cat-card, .product-card, .benefit-card, .step-card, .pay-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(28px)';
+    el.style.transition = 'opacity 0.55s ease, transform 0.55s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
